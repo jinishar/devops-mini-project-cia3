@@ -1,0 +1,8 @@
+# Runtime configuration (APP_VERSION comes from the image build arg set by CI)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-api-config
+  namespace: devops-demo
+data:
+  APP_ENV: "production"

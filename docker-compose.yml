@@ -1,0 +1,21 @@
+# Local run of app + Prometheus + Grafana without Kubernetes (optional)
+services:
+  task-api:
+    build: .
+    image: task-api:local
+    ports: ["5000:5000"]
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./monitoring/prometheus/prometheus-local.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana/datasource-local.yml:/etc/grafana/provisioning/datasources/ds.yml:ro
+      - ./monitoring/grafana/dashboard-provider.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
+      - ./monitoring/grafana/task-api-dashboard.json:/var/lib/grafana/dashboards/task-api.json:ro
+    ports: ["3000:3000"]
